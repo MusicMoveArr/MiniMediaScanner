@@ -5,6 +5,7 @@ USER root
 RUN apt-get update
 RUN apt-get install -y ffmpeg libchromaprint-tools
 RUN apt-get install -y ca-certificates libgomp1
+RUN apt-get install -y curl wget
 RUN update-ca-certificates
 
 USER $APP_UID
