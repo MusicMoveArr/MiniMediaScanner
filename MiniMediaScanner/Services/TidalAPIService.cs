@@ -1,12 +1,10 @@
 using System.Diagnostics;
-using System.Net;
 using System.Text;
 using MiniMediaScanner.Enums;
 using MiniMediaScanner.Models.Tidal;
 using Polly;
 using Polly.Retry;
 using RestSharp;
-using Spectre.Console;
 
 namespace MiniMediaScanner.Services;
 
@@ -91,8 +89,7 @@ public class TidalAPIService
                 request.AddParameter("countryCode", _countryCode);
             }
             request.AddParameter("include", "artists");
-            
-            return await client.GetAsync<TidalSearchResponse>(request);
+            return await client.GetAsync<TidalSearchDataListResponse>(request);
         });
     }
     
